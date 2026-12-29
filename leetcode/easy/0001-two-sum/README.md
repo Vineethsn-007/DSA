@@ -4,47 +4,54 @@
 
 ## Problem
 
-You are given an array of integers `nums` and an integer `target`, return  *indices of the two numbers such that they add up to `target`*.
+You are given an array of integers `nums` and an integer `target`, return *indices of the two numbers such that they add up to `target`*.
 
-You may assume that each input would have  ***exactly *one solution**, and you may not use the* same* element twice.
+You may assume that each input would have ***exactly *one solution**, and you may not use the* same* element twice.
 
 You can return the answer in any order.
 
  
 
+Original
+C++
  **Example 1:** 
 
-```
-Input: nums = [2,7,11,15], target = 9
-Output: [0,1]
-Explanation: Because nums[0] + nums[1] == 9, we return [0, 1].
+ **Input:** `nums = [2,7,11,15], target = 9`
 
-```
+ **Output:** `[0,1]`
+
+ **Explanation:** 
+
+The sum of `nums[0]` and `nums[1]` is `2 + 7 = 9`, which equals the target. Therefore, the indices `[0, 1]` are returned.
 
  **Example 2:** 
 
-```
-Input: nums = [3,2,4], target = 6
-Output: [1,2]
+ **Input:** `nums = [3,2,4], target = 6`
 
-```
+ **Output:** `[1,2]`
+
+ **Explanation:** 
+
+The sum of `nums[1]` and `nums[2]` is `2 + 4 = 6`, which equals the target. Therefore, the indices `[1, 2]` are returned.
 
  **Example 3:** 
 
-```
-Input: nums = [3,3], target = 6
-Output: [0,1]
+ **Input:** `nums = [3,3], target = 6`
 
-```
+ **Output:** `[0,1]`
+
+ **Explanation:** 
+
+The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Therefore, the indices `[0, 1]` are returned.
 
  
 
  **Constraints:** 
 
-- 2 <= nums.length <= 104
-- -109 <= nums[i] <= 109
-- -109 <= target <= 109
-- Only one valid answer exists.
+- `2 <= nums.length <= 104`
+- `-109 <= nums[i] <= 109`
+- `-109 <= target <= 109`
+- **Only one valid answer exists.** 
 
  
 
@@ -53,23 +60,26 @@ Output: [0,1]
 ## Solution
 
 **Language:** C++  
-**Runtime:** 48 ms (beats 11.91%)  
-**Memory:** 14 MB (beats 89.25%)  
-**Submitted:** 2026-09-21T10:03:02.813Z  
+**Runtime:** 1 ms (beats 98.74%)  
+**Memory:** 14.8 MB (beats 40.32%)  
+**Submitted:** 2026-12-29T14:39:37.480Z  
 
 ```cpp
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        int n=size(nums);
-        vector<int> ans(2,1);
-        for(int i=0;i<n-1;i++){
-            for(int j=i+1;j<n;j++){
-                if (nums[i]+nums[j]==target){
-                    ans[0]=i;
-                    ans[1]=j;
-                }
+        unordered_map<int,int> m;
+        int first,sec;
+        vector<int> ans;
+        for(int i=0;i<nums.size();i++){
+            first=nums[i];
+            sec=target-nums[i];
+            if(m.find(sec)!=m.end()){
+                ans.push_back(i);
+                ans.push_back(m[sec]);
+                break;
             }
+            else m[first]=i;
         }
         return ans;
     }
